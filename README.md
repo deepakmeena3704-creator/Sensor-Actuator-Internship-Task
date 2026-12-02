@@ -40,42 +40,42 @@ The circuit can also be recreated and tested in Tinkercad Circuits. Adjust the s
 - `wiring_diagram.png` — wiring diagram
 ---
 
-#Timers and Non-Blocking Code
+# Timers and Non-Blocking Code
 
-##Overview
+## Overview
 
 This task implements non-blocking code using Arduino timers with the "millis()" function instead of "delay()".
 
-##Objectives
+## Objectives
 
 - Remove "delay()" from the main loop.
 - Use "millis()" for accurate timing.
 - Perform multiple tasks at different time intervals.
 - Keep the Arduino program responsive.
 
-##Working Principle
+## Working Principle
 
 1. Arduino continuously checks the elapsed time using "millis()".
 2. The first task executes at its defined time interval.
 3. The second task executes independently at a different time interval.
 4. The main loop remains free without blocking.
 
-##code
+## code
 
 File: "task02_nonblocking.ino"
 
-##Key Features
+## Key Features
 
 - Non-blocking execution
 - Independent task timing
 - Efficient use of Arduino
 - No "delay()" in the main loop
 
-##Files
+## Files
 
 - "task02_nonblocking.ino" – Non-blocking Arduino program
 - "TASK02_NOTES.md" – Project explanation
 
-##Conclusion
+## Conclusion
 
 This project demonstrates how Arduino can perform multiple operations simultaneously using non-blocking timing techniques.
