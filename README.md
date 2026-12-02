@@ -109,3 +109,47 @@ Follow the step-by-step instructions in `TASK03_NOTES.md`.
 
 ## Network Architecture
 Arduino Uno → USB Serial → Laptop Wi-Fi Gateway → MQTT Broker
+
+# Task 4: Capstone: Complete IoT System
+
+## Overview
+
+Task 04 brings the sensor, network transport, and dashboard together. The system uses an Arduino Uno with an HC-SR04 ultrasonic sensor, a Python serial-to-MQTT gateway, an MQTT broker, and a browser dashboard.
+
+## Architecture
+
+See "SYSTEM_DIAGRAM.md" (SYSTEM_DIAGRAM.md) for the system architecture and data flow.
+
+Data path: HC-SR04 → Arduino Uno → USB Serial → Python MQTT Gateway → MQTT Broker → Web Dashboard.
+
+## Dashboard
+
+Open "dashboard/index.html" (dashboard/index.html) in a modern browser.
+
+- Broker: "wss://broker.emqx.io:8084/mqtt"
+- MQTT Topic: "upstartinterns/deepak/ultrasonic"
+
+The Python gateway must publish to the same broker and topic.
+
+## Example MQTT Message
+
+{"device":"uno-ultrasonic-01","distance_cm":24.6}
+
+## Reliability
+
+The Python gateway buffers readings locally when its MQTT connection is unavailable and replays them after reconnecting. It publishes with QoS 1. The browser dashboard automatically reconnects and displays the latest 30 readings.
+
+## Security
+
+No broker password or API secret is included in the firmware or dashboard code. The public broker and topic are for demonstration only. Do not send private data.
+
+## Hardware Testing
+
+Wokwi simulation has been used for sensor JSON output. Physical Arduino COM-port and end-to-end hardware testing remain pending because physical Arduino hardware is not available.
+
+## Project Files
+
+- "dashboard/index.html" – IoT dashboard
+- "SYSTEM_DIAGRAM.md" – System architecture
+- "mqtt_gateway.py" – Python MQTT gateway
+- "sensor_actuator.ino" – Arduino firmware
